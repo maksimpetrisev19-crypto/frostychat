@@ -1,0 +1,17 @@
+const express = require('express');
+const app = express();
+app.use(express.json());
+app.use(express.static('.'));
+
+let messages = [];
+
+app.get('/messages', (req, res) => {
+    res.json(messages.slice(-50));
+});
+
+app.post('/messages', (req, res) => {
+    messages.push(req.body);
+    res.json({ok: true});
+});
+
+app.listen(3000, () => console.log('Сервер запущен!'));
